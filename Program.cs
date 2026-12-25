@@ -197,3 +197,39 @@ public static class DeliveryReport
         Console.WriteLine($"{shipment.GetType().Name} Insurance : {shipment.CalculateInsurance():N2} EGP");
 }
 #endregion
+#region Requirement 7
+// 7 Update DeliveryCenter. Reuse the existing DeliveryCenter. Add void PrintTrackingStatuses() - it
+// loops through all shipments and prints their tracking status using the ITrackable interface.
+public class DeliveryCenter
+{
+    private readonly List<Shipment> _shipments = new();
+
+    public void AddShipment(Shipment shipment)
+    {
+        if (shipment is null) throw new ArgumentNullException(nameof(shipment));
+        _shipments.Add(shipment);
+    }
+
+    public void PrintAllShipments()
+    {
+        foreach (Shipment shipment in _shipments)
+        {
+            shipment.PrintShipment();
+            Console.WriteLine();
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine();
+        }
+    }
+
+    public void PrintTrackingStatuses()
+    {
+        foreach (Shipment shipment in _shipments)
+        {
+            // Every shipment is ITrackable; the call is resolved per object at runtime.
+            var trackable = (ITrackable)shipment;
+            DeliveryReport.PrintShipment(trackable);
+            Console.WriteLine();
+        }
+    }
+}
+#endregion

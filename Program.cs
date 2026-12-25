@@ -162,3 +162,27 @@ public partial class InternationalShipment : ITrackable
     public string GetTrackingStatus() => $"Shipment {TrackingCode} has been Delivered.";
 }
 #endregion
+#region Requirement 5
+// 5 Create IInsurable. An interface containing decimal CalculateInsurance(). StandardShipment: 5%
+// of EstimatedCost. ExpressShipment: 8% of EstimatedCost. InternationalShipment: 12% of
+// EstimatedCost.
+public interface IInsurable
+{
+    decimal CalculateInsurance();
+}
+
+public partial class StandardShipment : IInsurable
+{
+    public decimal CalculateInsurance() => EstimatedCost * 0.05m;
+}
+
+public partial class ExpressShipment : IInsurable
+{
+    public decimal CalculateInsurance() => EstimatedCost * 0.08m;
+}
+
+public partial class InternationalShipment : IInsurable
+{
+    public decimal CalculateInsurance() => EstimatedCost * 0.12m;
+}
+#endregion

@@ -1,5 +1,13 @@
 # GN50-C#OOP04
 
+## Source
+
+OOP Assignment 04
+
+## What this assignment covers
+
+Shipment becomes an abstract class with an abstract EstimatedCost and an abstract PrintShipment, concrete shipments supply their own cost formula, and the ITrackable and IInsurable interfaces separate the two extra capabilities. DeliveryReport and DeliveryCenter then work through the interfaces, not the concrete types.
+
 **The answers are on the `Assignment` branch.** `main` holds the project scaffolding only;
 the pull request from `Assignment` into `Dev` is where the review happens.
 

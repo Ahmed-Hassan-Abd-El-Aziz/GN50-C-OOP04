@@ -66,3 +66,75 @@ public abstract partial class Shipment
     public abstract void PrintShipment();
 }
 #endregion
+#region Requirement 3
+// 3 Update All Shipment Types. StandardShipment, ExpressShipment and InternationalShipment each
+// inherit from the abstract Shipment class and implement EstimatedCost and PrintShipment() using
+// their own calculation and output.
+public partial class StandardShipment : Shipment
+{
+    public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+        : base(trackingCode, description, weight, deliveryFee, destination) { }
+
+    public override decimal EstimatedCost => DeliveryFee + Weight * 5;
+
+    public override void PrintShipment()
+    {
+        Console.WriteLine("Standard Shipment");
+        Console.WriteLine();
+        Console.WriteLine($"Tracking Code : {TrackingCode}");
+        Console.WriteLine($"Description   : {Description}");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+    }
+}
+
+public partial class ExpressShipment : Shipment
+{
+    public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+        DeliveryAddress destination, decimal extraFee)
+        : base(trackingCode, description, weight, deliveryFee, destination)
+    {
+        if (extraFee < 0) throw new ArgumentException("Extra fee cannot be negative.");
+        ExtraFee = extraFee;
+    }
+
+    public decimal ExtraFee { get; }
+
+    public override decimal EstimatedCost => DeliveryFee + Weight * 5 + ExtraFee;
+
+    public override void PrintShipment()
+    {
+        Console.WriteLine("Express Shipment");
+        Console.WriteLine();
+        Console.WriteLine($"Tracking Code : {TrackingCode}");
+        Console.WriteLine($"Extra Fee     : {ExtraFee} EGP");
+        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+    }
+}
+
+public partial class InternationalShipment : Shipment
+{
+    public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+        DeliveryAddress destination, string destinationCountry, decimal customsFee)
+        : base(trackingCode, description, weight, deliveryFee, destination)
+    {
+        if (string.IsNullOrWhiteSpace(destinationCountry)) throw new ArgumentException("Destination country cannot be empty.");
+        if (customsFee < 0) throw new ArgumentException("Customs fee cannot be negative.");
+        DestinationCountry = destinationCountry;
+        CustomsFee = customsFee;
+    }
+
+    public string DestinationCountry { get; }
+    public decimal CustomsFee { get; }
+
+    public override decimal EstimatedCost => DeliveryFee + Weight * 5 + CustomsFee;
+
+    public override void PrintShipment()
+    {
+        Console.WriteLine("International Shipment");
+        Console.WriteLine();
+        Console.WriteLine($"Tracking Code        : {TrackingCode}");
+        Console.WriteLine($"Destination Country  : {DestinationCountry}");
+        Console.WriteLine($"Estimated Cost       : {EstimatedCost} EGP");
+    }
+}
+#endregion

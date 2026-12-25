@@ -233,3 +233,62 @@ public class DeliveryCenter
     }
 }
 #endregion
+#region Requirement 8
+// 8 Main() Checklist: a. Create one StandardShipment. b. Create one ExpressShipment. c. Create one
+// InternationalShipment. d. Add all shipments to the DeliveryCenter. e. Print all shipment details.
+// f. Print the tracking status of every shipment. g. Print the insurance cost of every shipment.
+// h. Store the shipment objects in an ITrackable[] array and print their tracking statuses.
+// i. Store the shipment objects in an IInsurable[] array and print their insurance values.
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        var standard = new StandardShipment("SH001", "Laptop", 3m, 80m, new DeliveryAddress("Alexandria", "Corniche", 12));
+        var express = new ExpressShipment("SH002", "Mobile Phone", 2m, 60m, new DeliveryAddress("Cairo", "Nasr City", 8), 30m);
+        var international = new InternationalShipment("SH003", "Spare parts", 8m, 100m, new DeliveryAddress("Berlin", "Hauptstrasse", 5), "Germany", 120m);
+
+        var center = new DeliveryCenter();
+        center.AddShipment(standard);
+        center.AddShipment(express);
+        center.AddShipment(international);
+
+        PrintSeparator();
+        Console.WriteLine("Delivery Center");
+        PrintSeparator();
+        Console.WriteLine();
+
+        center.PrintAllShipments();
+
+        PrintSeparator();
+        Console.WriteLine("Tracking Status");
+        PrintSeparator();
+        Console.WriteLine();
+        center.PrintTrackingStatuses();
+
+        PrintSeparator();
+        Console.WriteLine("Insurance");
+        PrintSeparator();
+        Console.WriteLine();
+        foreach (Shipment shipment in new Shipment[] { standard, express, international })
+        {
+            DeliveryReport.PrintInsurance((IInsurable)shipment);
+            Console.WriteLine();
+        }
+
+        ITrackable[] trackables = { standard, express, international };
+        IInsurable[] insurables = { standard, express, international };
+
+        PrintSeparator();
+        foreach (ITrackable trackable in trackables)
+            Console.WriteLine(trackable.GetTrackingStatus());
+        Console.WriteLine();
+        foreach (IInsurable insurable in insurables)
+            Console.WriteLine($"insurance : {insurable.CalculateInsurance():N2} EGP");
+
+        PrintSeparator();
+        Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+    }
+
+    static void PrintSeparator() => Console.WriteLine("==========================================");
+}
+#endregion

@@ -138,3 +138,27 @@ public partial class InternationalShipment : Shipment
     }
 }
 #endregion
+#region Requirement 4
+// 4 Create ITrackable. An interface containing string GetTrackingStatus(). Every shipment type
+// implements this interface. Example outputs: Shipment SH001 is Ready. / Shipment SH002 is Out for
+// Delivery. / Shipment SH003 has been Delivered.
+public interface ITrackable
+{
+    string GetTrackingStatus();
+}
+
+public partial class StandardShipment : ITrackable
+{
+    public string GetTrackingStatus() => $"Shipment {TrackingCode} is Ready.";
+}
+
+public partial class ExpressShipment : ITrackable
+{
+    public string GetTrackingStatus() => $"Shipment {TrackingCode} is Out for Delivery.";
+}
+
+public partial class InternationalShipment : ITrackable
+{
+    public string GetTrackingStatus() => $"Shipment {TrackingCode} has been Delivered.";
+}
+#endregion

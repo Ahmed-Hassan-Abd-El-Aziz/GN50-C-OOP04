@@ -186,3 +186,14 @@ public partial class InternationalShipment : IInsurable
     public decimal CalculateInsurance() => EstimatedCost * 0.12m;
 }
 #endregion
+#region Requirement 6
+// 6 Create DeliveryReport. PrintShipment(ITrackable shipment) prints the tracking status of any
+// shipment. PrintInsurance(IInsurable shipment) prints the insurance cost of any shipment.
+public static class DeliveryReport
+{
+    public static void PrintShipment(ITrackable shipment) => Console.WriteLine(shipment.GetTrackingStatus());
+
+    public static void PrintInsurance(IInsurable shipment) =>
+        Console.WriteLine($"{shipment.GetType().Name} Insurance : {shipment.CalculateInsurance():N2} EGP");
+}
+#endregion

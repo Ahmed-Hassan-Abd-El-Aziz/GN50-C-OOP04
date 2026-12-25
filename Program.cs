@@ -55,3 +55,14 @@ public abstract partial class Shipment
     public void UpdateWeight(decimal weight, decimal extraPackingWeight) => UpdateWeight(weight + extraPackingWeight);
 }
 #endregion
+#region Requirement 2
+// 2 Create Abstract Members. Inside Shipment, add: abstract property decimal EstimatedCost, and
+// abstract method void PrintShipment(). Each shipment type calculates its own estimated cost and
+// prints its own information.
+public abstract partial class Shipment
+{
+    public abstract decimal EstimatedCost { get; }
+
+    public abstract void PrintShipment();
+}
+#endregion
